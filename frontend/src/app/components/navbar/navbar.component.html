@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="page-container navbar-inner">
+    <span class="brand">IndieBox</span>
+
+    <div class="links" *ngIf="!isLoggedIn()">
+      <a class="nav-link" routerLink="/login">Login</a>
+      <a class="nav-link" routerLink="/register">Register</a>
+    </div>
+
+    <div class="links" *ngIf="isLoggedIn()">
+      <a class="nav-link" routerLink="/home">Home</a>
+      <a class="nav-link" routerLink="/feed">Feed</a>
+      <button class="btn-secondary" type="button" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,108 @@
+<section class="posts-wrapper">
+  <h2>Publicaciones</h2>
+
+  <form (ngSubmit)="onSubmit()" #postForm="ngForm" class="post-form">
+    <label for="contenido">Contenido</label>
+    <textarea
+      id="contenido"
+      name="contenido"
+      [(ngModel)]="nuevoPost.contenido"
+      required
+    ></textarea>
+
+    <label for="imagenUrl">Imagen URL</label>
+    <input
+      id="imagenUrl"
+      type="text"
+      name="imagenUrl"
+      [(ngModel)]="nuevoPost.imagenUrl"
+    />
+
+    <label for="categoria">Categoria</label>
+    <input
+      id="categoria"
+      type="text"
+      name="categoria"
+      [(ngModel)]="nuevoPost.categoria"
+      required
+    />
+
+    <button class="btn-primary" type="submit" [disabled]="postForm.invalid">Publicar</button>
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="post-list">
+    <article class="post-item" *ngFor="let post of posts">
+      <div *ngIf="editingPostId !== post.id">
+        <p><strong>Contenido:</strong> {{ post.contenido }}</p>
+        <p><strong>Categoria:</strong> {{ post.categoria }}</p>
+        <div class="action-row">
+          <button class="btn-secondary" type="button" (click)="iniciarEdicion(post)">Editar</button>
+          <button class="btn-danger" type="button" (click)="eliminar(post.id)">Eliminar</button>
+          <button class="btn-primary" type="button" (click)="darLike(post.id)">Like</button>
+          <button class="btn-secondary" type="button" (click)="quitarLike(post.id)">Quitar Like</button>
+        </div>
+        <p *ngIf="post.id && likesActivosPorPost[post.id]">Te gusta este post</p>
+
+        <div class="comentario-form">
+          <label [for]="'comentarioPost' + post.id">Comentar</label>
+          <input
+            [id]="'comentarioPost' + post.id"
+            type="text"
+            [name]="'comentarioPost' + post.id"
+            [(ngModel)]="nuevoComentarioPorPost[post.id!]"
+          />
+          <button class="btn-primary" type="button" (click)="comentar(post.id)">Comentar</button>
+        </div>
+
+        <div class="comentarios-list">
+          <div
+            class="comentario-item"
+            [class.respuesta]="!!comentario.parentId"
+            *ngFor="let comentario of comentariosPorPost[post.id!]"
+          >
+            <p>
+              <strong>Comentario:</strong>
+              {{ comentario.contenido }}
+            </p>
+            <button class="btn-secondary" type="button" (click)="mostrarRespuesta(comentario.id)">Responder</button>
+
+            <div *ngIf="comentario.id && respuestaActivaPorComentario[comentario.id]" class="respuesta-form">
+              <label [for]="'respuestaComentario' + comentario.id">Respuesta</label>
+              <input
+                [id]="'respuestaComentario' + comentario.id"
+                type="text"
+                [name]="'respuestaComentario' + comentario.id"
+                [(ngModel)]="nuevaRespuestaPorComentario[comentario.id]"
+              />
+              <button class="btn-primary" type="button" (click)="responder(post.id, comentario.id)">Enviar respuesta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="editingPostId === post.id" class="edit-form">
+        <label [for]="'editContenido' + post.id">Contenido</label>
+        <textarea
+          [id]="'editContenido' + post.id"
+          [(ngModel)]="editContenido"
+          name="editContenido{{ post.id }}"
+        ></textarea>
+
+        <label [for]="'editCategoria' + post.id">Categoria</label>
+        <input
+          [id]="'editCategoria' + post.id"
+          type="text"
+          [(ngModel)]="editCategoria"
+          name="editCategoria{{ post.id }}"
+        />
+
+        <div class="action-row">
+          <button class="btn-primary" type="button" (click)="guardarEdicion(post)">Guardar</button>
+          <button class="btn-secondary" type="button" (click)="cancelarEdicion()">Cancelar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

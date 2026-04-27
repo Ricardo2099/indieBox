@@ -1,0 +1,61 @@
+.posts-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-form,
+.edit-form {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px;
+}
+
+.comentario-form,
+.comentarios-list,
+.respuesta-form {
+  margin-top: 10px;
+}
+
+.comentario-item {
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+  margin-top: 8px;
+  font-size: 0.93rem;
+  color: var(--color-text);
+}
+
+.comentario-item.respuesta {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 2px solid var(--color-border);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}

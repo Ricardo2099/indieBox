@@ -1,0 +1,63 @@
+<main class="register-wrapper">
+  <section class="register-card page-container">
+    <h1>Registro</h1>
+    <p class="form-subtitle">Crea tu cuenta para publicar en IndieBox.</p>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <label for="nombre">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        name="nombre"
+        [(ngModel)]="usuario.nombre"
+        required
+      />
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="usuario.email"
+        required
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="usuario.password"
+        required
+      />
+
+      <label for="bio">Bio</label>
+      <input
+        id="bio"
+        type="text"
+        name="bio"
+        [(ngModel)]="usuario.bio"
+      />
+
+      <label for="categoria">Categoria</label>
+      <input
+        id="categoria"
+        type="text"
+        name="categoria"
+        [(ngModel)]="usuario.categoria"
+      />
+
+      <label for="fotoPerfil">Foto de perfil</label>
+      <input
+        id="fotoPerfil"
+        type="text"
+        name="fotoPerfil"
+        [(ngModel)]="usuario.fotoPerfil"
+      />
+
+      <button class="btn-primary" type="submit" [disabled]="registerForm.invalid">Registrarse</button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </section>
+</main>

@@ -1,0 +1,27 @@
+<section class="feed-wrapper">
+  <div class="page-container">
+    <h2>Tu Feed</h2>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="feed-list">
+      <article class="feed-item" *ngFor="let post of posts">
+        <p><strong>Contenido:</strong> {{ post.contenido }}</p>
+        <p><strong>Categoria:</strong> {{ post.categoria }}</p>
+
+        <button class="btn-primary" type="button" (click)="darLike(post.id)">Like</button>
+        <p *ngIf="post.id && likesActivosPorPost[post.id]">Te gusta este post</p>
+
+        <div class="comentarios-list">
+          <p><strong>Comentarios:</strong></p>
+          <p *ngIf="post.id && (!comentariosPorPost[post.id] || comentariosPorPost[post.id].length === 0)">
+            Sin comentarios
+          </p>
+          <div class="comentario-item" [class.respuesta]="!!comentario.parentId" *ngFor="let comentario of comentariosPorPost[post.id!]">
+            {{ comentario.contenido }}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

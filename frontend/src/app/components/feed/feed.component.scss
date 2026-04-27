@@ -1,0 +1,40 @@
+.feed-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.feed-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px;
+}
+
+.comentarios-list {
+  margin-top: 10px;
+}
+
+.comentario-item {
+  border-top: 1px solid var(--color-border);
+  padding-top: 6px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.comentario-item.respuesta {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 2px solid var(--color-border);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}

@@ -1,6 +1,7 @@
 <main class="login-wrapper">
-  <section class="login-card">
+  <section class="login-card page-container">
     <h1>Iniciar sesion</h1>
+    <p class="form-subtitle">Accede para continuar en IndieBox.</p>
 
     <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
       <label for="email">Email</label>
@@ -21,7 +22,7 @@
         required
       />
 
-      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+      <button class="btn-primary" type="submit" [disabled]="loginForm.invalid">Login</button>
     </form>
 
     <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
